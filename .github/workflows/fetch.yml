@@ -26,7 +26,13 @@ jobs:
           FILE_URL: ${{ inputs.url }}
         run: |
           df -h .
-          curl -L --fail --retry 3 --retry-delay 10 -A "Mozilla/5.0" -D headers.txt -o download.bin "$FILE_URL"
+          # HTTP/1.1 + resume: big streams from bots often drop mid-way
+          ok=0
+          for try in $(seq 1 15); do
+            if curl -L --fail --http1.1 -C - --retry 3 --retry-delay 5 -A "Mozilla/5.0" -D headers.txt -o download.bin "$FILE_URL"; then ok=1; break; fi
+            echo "Download interrupted (try $try), resuming at $(stat -c %s download.bin 2>/dev/null || echo 0) bytes"; sleep 5
+          done
+          [ "$ok" = 1 ] || { echo "::error::Download kept failing. The link may have expired or the bot does not allow resume."; exit 1; }
           cat headers.txt | grep -i -E "content-disposition|content-type|content-length" || true
           name=$(grep -i "content-disposition" headers.txt | tail -1 | sed -n 's/.*filename\*\?=["'\'']\?\(UTF-8'\'''\''\)\?\([^"'\'';]*\).*/\2/ip' | tr -d '\r')
           [ -n "$name" ] || name=$(basename "${FILE_URL%%\?*}")
