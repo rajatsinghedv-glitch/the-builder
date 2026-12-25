@@ -1,0 +1,57 @@
+name: Fetch file to release
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Direct download URL of the file"
+        required: true
+      tag:
+        description: "Release tag to create (e.g. revc-cache-v1)"
+        required: true
+      publish:
+        description: "Upload to the release (false = only download, check and list contents)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download
+        env:
+          FILE_URL: ${{ inputs.url }}
+        run: |
+          df -h .
+          name=$(basename "${FILE_URL%%\?*}")
+          [ -n "$name" ] || name=file.zip
+          echo "NAME=$name" >> "$GITHUB_ENV"
+          curl -L --fail --retry 3 --retry-delay 10 -A "Mozilla/5.0" -o "$name" "$FILE_URL"
+          ls -l "$name"
+          echo "SIZE=$(stat -c %s "$name")" >> "$GITHUB_ENV"
+
+      - name: Check it is a real zip (not an HTML page)
+        run: |
+          file "$NAME"
+          head -c 4 "$NAME" | od -An -c
+          if [ "$(head -c 2 "$NAME")" != "PK" ]; then
+            echo "::error::Downloaded file is not a zip (probably an HTML page). Check the link (dl=1) and sharing settings."
+            head -c 400 "$NAME"; exit 1
+          fi
+          unzip -tq "$NAME"
+          if [ "$SIZE" -ge 2147483648 ]; then echo "::error::File is 2 GB or larger, a release asset cannot hold it."; exit 1; fi
+          echo "Size: $SIZE bytes"
+          echo "Files in zip: $(unzip -Z1 "$NAME" | wc -l)"
+          unzip -Z1 "$NAME" | head -300
+
+      - name: Upload to release
+        if: ${{ inputs.publish }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag }}
+          name: ${{ inputs.tag }}
+          files: ${{ env.NAME }}
+          fail_on_unmatched_files: true
