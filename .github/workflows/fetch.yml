@@ -51,9 +51,18 @@ jobs:
             echo "::error::Downloaded an HTML page, not the file. The link may have expired."; head -c 400 "$NAME"; exit 1
           fi
           sudo apt-get install -y -qq p7zip-full >/dev/null 2>&1 || true
-          echo "----- contents -----"
-          7z l -ba "$NAME" | awk '{print $4, $NF}' | head -400 || unzip -Z1 "$NAME" | head -400 || true
-          echo "Entries: $(7z l -ba "$NAME" 2>/dev/null | wc -l)"
+          7z l -ba -slt "$NAME" | awk -F' = ' '/^Path = /{p=$2} /^Size = /{print $2"\t"p}' > listing.tsv || true
+          echo "Entries: $(wc -l < listing.tsv)"
+          echo "----- folders (depth 4: files, MB) -----"
+          awk -F'\t' '{n=split($2,a,"/"); k=a[1]; for(i=2;i<=4&&i<n;i++) k=k"/"a[i]; c[k]++; s[k]+=$1} END{for(k in c) printf "%8.1f MB %6d  %s\n", s[k]/1048576, c[k], k}' listing.tsv | sort -k4 | head -400
+          echo "----- largest files -----"
+          sort -t$'\t' -k1,1nr listing.tsv | head -60 | awk -F'\t' '{printf "%8.1f MB  %s\n", $1/1048576, $2}'
+
+      - name: Save full file list
+        uses: actions/upload-artifact@v4
+        with:
+          name: listing
+          path: listing.tsv
 
       - name: Size check for release
         if: ${{ inputs.publish }}
