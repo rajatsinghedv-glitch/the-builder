@@ -1,0 +1,41 @@
+name: AI texture upscale
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  upscale:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools (Real-ESRGAN ncnn + CPU Vulkan)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq mesa-vulkan-drivers libvulkan1 libgomp1 fonts-dejavu-core >/dev/null
+          curl -L --fail -o re.zip https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesrgan-ncnn-vulkan-20220424-ubuntu.zip
+          mkdir re && cd re && unzip -q ../re.zip && chmod +x realesrgan-ncnn-vulkan && ls
+          pip install -q pillow
+      - name: Upscale (x4 then down to x2)
+        run: |
+          mkdir -p upscale/x4 upscale/out
+          time ./re/realesrgan-ncnn-vulkan -i upscale/in -o upscale/x4 -n realesrgan-x4plus -s 4 -f png -g -1 || time ./re/realesrgan-ncnn-vulkan -i upscale/in -o upscale/x4 -n realesrgan-x4plus -s 4 -f png
+          python3 - <<'PY'
+          import os
+          from PIL import Image
+          for n in os.listdir('upscale/in'):
+              src = Image.open(f'upscale/in/{n}'); big = Image.open(f'upscale/x4/{n}').convert('RGBA')
+              out = big.resize((src.width * 2, src.height * 2), Image.LANCZOS)
+              if src.mode == 'RGBA':   # keep the original alpha, scaled
+                  out.putalpha(src.getchannel('A').resize(out.size, Image.BICUBIC))
+              out.save(f'upscale/out/{n}')
+          PY
+          python3 upscale/sheet.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: upscale
+          path: |
+            upscale/out
+            upscale/compare.jpg
+          retention-days: 5
