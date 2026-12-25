@@ -26,26 +26,33 @@ jobs:
           FILE_URL: ${{ inputs.url }}
         run: |
           df -h .
-          name=$(basename "${FILE_URL%%\?*}")
-          [ -n "$name" ] || name=file.zip
+          curl -L --fail --retry 3 --retry-delay 10 -A "Mozilla/5.0" -D headers.txt -o download.bin "$FILE_URL"
+          cat headers.txt | grep -i -E "content-disposition|content-type|content-length" || true
+          name=$(grep -i "content-disposition" headers.txt | tail -1 | sed -n 's/.*filename\*\?=["'\'']\?\(UTF-8'\'''\''\)\?\([^"'\'';]*\).*/\2/ip' | tr -d '\r')
+          [ -n "$name" ] || name=$(basename "${FILE_URL%%\?*}")
+          [ -n "$name" ] || name=file.bin
+          name=$(echo "$name" | tr ' /' '__')
+          mv download.bin "$name"
           echo "NAME=$name" >> "$GITHUB_ENV"
-          curl -L --fail --retry 3 --retry-delay 10 -A "Mozilla/5.0" -o "$name" "$FILE_URL"
           ls -l "$name"
           echo "SIZE=$(stat -c %s "$name")" >> "$GITHUB_ENV"
 
-      - name: Check it is a real zip (not an HTML page)
+      - name: Check and list contents
         run: |
+          echo "File: $NAME"; echo "Size: $SIZE bytes"
           file "$NAME"
-          head -c 4 "$NAME" | od -An -c
-          if [ "$(head -c 2 "$NAME")" != "PK" ]; then
-            echo "::error::Downloaded file is not a zip (probably an HTML page). Check the link (dl=1) and sharing settings."
-            head -c 400 "$NAME"; exit 1
+          if file "$NAME" | grep -qi "html"; then
+            echo "::error::Downloaded an HTML page, not the file. The link may have expired."; head -c 400 "$NAME"; exit 1
           fi
-          unzip -tq "$NAME"
+          sudo apt-get install -y -qq p7zip-full >/dev/null 2>&1 || true
+          echo "----- contents -----"
+          7z l -ba "$NAME" | awk '{print $4, $NF}' | head -400 || unzip -Z1 "$NAME" | head -400 || true
+          echo "Entries: $(7z l -ba "$NAME" 2>/dev/null | wc -l)"
+
+      - name: Size check for release
+        if: ${{ inputs.publish }}
+        run: |
           if [ "$SIZE" -ge 2147483648 ]; then echo "::error::File is 2 GB or larger, a release asset cannot hold it."; exit 1; fi
-          echo "Size: $SIZE bytes"
-          echo "Files in zip: $(unzip -Z1 "$NAME" | wc -l)"
-          unzip -Z1 "$NAME" | head -300
 
       - name: Upload to release
         if: ${{ inputs.publish }}
