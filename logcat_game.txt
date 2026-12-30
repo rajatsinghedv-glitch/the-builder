@@ -1,0 +1,103 @@
+12-30 15:57:19.935  2981  3172 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-30 15:57:19.935  2981  3172 E libc    : Access denied finding property "service.adb.tls.port"
+12-30 15:57:20.027  2850  3053 E BugleRcsEngine: 	at libcore.io.IoBridge.open(IoBridge.java:492)
+12-30 15:57:20.027  2850  3053 E BugleRcsEngine: 	at libcore.io.Linux.open(Native Method)
+12-30 15:57:20.027  2850  3053 E BugleRcsEngine: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:166)
+12-30 15:57:20.027  2850  3053 E BugleRcsEngine: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:254)
+12-30 15:57:20.027  2850  3053 E BugleRcsEngine: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:166)
+12-30 15:57:20.027  2850  3053 E BugleRcsEngine: 	at libcore.io.IoBridge.open(IoBridge.java:478)
+12-30 15:57:20.250  4427  4427 I GAv4    :   adb shell setprop log.tag.GAv4 DEBUG
+12-30 15:57:20.681  2981  3110 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-30 15:57:20.681  2981  3110 E libc    : Access denied finding property "service.adb.tls.port"
+12-30 15:57:21.219  2981  3291 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-30 15:57:21.219  2981  3291 E libc    : Access denied finding property "service.adb.tls.port"
+12-30 15:57:21.985  4723  4764 E GEL_DELAYED_EVENT_DEBUG: Failed delayed event dispatch, no dispatchers.
+12-30 15:57:22.032   782  4834 E BackupHelper: 	at libcore.io.IoBridge.open(IoBridge.java:492)
+12-30 15:57:22.032   782  4834 E BackupHelper: 	at libcore.io.Linux.open(Native Method)
+12-30 15:57:22.032   782  4834 E BackupHelper: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:166)
+12-30 15:57:22.032   782  4834 E BackupHelper: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:254)
+12-30 15:57:22.032   782  4834 E BackupHelper: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:166)
+12-30 15:57:22.032   782  4834 E BackupHelper: 	at libcore.io.IoBridge.open(IoBridge.java:478)
+12-30 15:57:22.658  4883  4883 I FirebaseCrashlytics: Initializing Firebase Crashlytics 20.0.2 for com.nova.mobile
+12-30 15:57:22.685  2850  2976 E BugleRcsEngine: 	at libcore.io.IoBridge.open(IoBridge.java:492)
+12-30 15:57:22.685  2850  2976 E BugleRcsEngine: 	at libcore.io.Linux.open(Native Method)
+12-30 15:57:22.685  2850  2976 E BugleRcsEngine: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:166)
+12-30 15:57:22.685  2850  2976 E BugleRcsEngine: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:254)
+12-30 15:57:22.685  2850  2976 E BugleRcsEngine: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:166)
+12-30 15:57:22.685  2850  2976 E BugleRcsEngine: 	at libcore.io.IoBridge.open(IoBridge.java:478)
+12-30 15:57:22.812  4883  4883 I AXL     : NOVA TESTLAB: game loop started
+12-30 15:57:23.458  4883  4938 D libcrashlytics: Initializing libcrashlytics version 3.2.0
+12-30 15:57:24.148  4883  4938 D libcrashlytics: Initializing native crash handling successful.
+12-30 15:57:24.172  4883  4938 I FirebaseCrashlytics: Saved version control info
+12-30 15:57:25.266  1963  2227 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-30 15:57:25.499  5087  5114 I Bugle   : bugle_enable_primes_crash_metrics: true
+12-30 15:57:26.817  2981  3295 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-30 15:57:26.817  2981  3295 E libc    : Access denied finding property "service.adb.tls.port"
+12-30 15:57:27.204   440   440 E libc    : The property "ro.build.fingerprint" has a value with length 92 that is too large for __system_property_get()/__system_property_read(); use __system_property_read_callback() instead.
+12-30 15:57:28.446  5214  5260 E GEL_DELAYED_EVENT_DEBUG: Failed delayed event dispatch, no dispatchers.
+12-30 15:57:31.044  1963  2228 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-30 15:57:31.536  5416  5450 W DynamiteModule: Local module descriptor class for com.google.android.gms.crash not found.
+12-30 15:57:31.541  5416  5450 I DynamiteModule: Considering local module com.google.android.gms.crash:0 and remote module com.google.android.gms.crash:215
+12-30 15:57:31.541  5416  5450 I DynamiteModule: Selected remote version of com.google.android.gms.crash, version >= 215
+12-30 15:57:31.541  5416  5450 V DynamiteModule: Dynamite loader version >= 2, using loadModule2NoCrashUtils
+12-30 15:57:31.592  5416  5450 I FirebaseCrashApiImpl: FirebaseCrashApiImpl created by ClassLoader ax[DexPathList[[zip file "/data/user_de/0/com.google.android.gms/app_chimera/m/00000004/DynamiteModulesC.apk"],nativeLibraryDirectories=[/data/user_de/0/com.google.android.gms/app_chimera/m/00000004/n/x86_64, /data/user_de/0/com.google.android.gms/app_chimera/m/00000004/n/arm64-v8a, /system/lib64, /system_ext/lib64]]]
+12-30 15:57:31.592  5416  5450 I FirebaseCrash: FirebaseCrash reporting loaded - esr@ebc0f2e
+12-30 15:57:31.606  5416  5451 W DynamiteModule: Local module descriptor class for com.google.android.gms.crash not found.
+12-30 15:57:31.652  5416  5451 I FirebaseCrashApiImpl: FirebaseCrash reporting API initialized
+12-30 15:57:31.652  5416  5451 I FirebaseCrash: FirebaseCrash reporting initialized esr@ebc0f2e
+12-30 15:57:31.652  5416  5451 W FirebaseCrashAnalytics: Unable to log event, missing Google Analytics for Firebase library
+12-30 15:57:31.710  5455  5490 I GAv4    :   adb shell setprop log.tag.GAv4 DEBUG
+12-30 15:57:32.368  1963  2216 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-30 15:57:32.790  4514  5544 V DynamiteModule: Dynamite loader version >= 2, using loadModule2NoCrashUtils
+12-30 15:57:32.873  5548  5577 W DynamiteModule: Local module descriptor class for com.google.android.gms.crash not found.
+12-30 15:57:32.876  5548  5577 I DynamiteModule: Considering local module com.google.android.gms.crash:0 and remote module com.google.android.gms.crash:215
+12-30 15:57:32.876  5548  5577 I DynamiteModule: Selected remote version of com.google.android.gms.crash, version >= 215
+12-30 15:57:32.876  5548  5577 V DynamiteModule: Dynamite loader version >= 2, using loadModule2NoCrashUtils
+12-30 15:57:32.999  5548  5577 I FirebaseCrashApiImpl: FirebaseCrashApiImpl created by ClassLoader ax[DexPathList[[zip file "/data/user_de/0/com.google.android.gms/app_chimera/m/00000004/DynamiteModulesC.apk"],nativeLibraryDirectories=[/data/user_de/0/com.google.android.gms/app_chimera/m/00000004/n/x86_64, /data/user_de/0/com.google.android.gms/app_chimera/m/00000004/n/arm64-v8a, /system/lib64, /system_ext/lib64]]]
+12-30 15:57:32.999  5548  5577 I FirebaseCrash: FirebaseCrash reporting loaded - cxy@ebc0f2e
+12-30 15:57:33.032  5548  5578 W DynamiteModule: Local module descriptor class for com.google.android.gms.crash not found.
+12-30 15:57:33.094  5548  5578 I FirebaseCrashApiImpl: FirebaseCrash reporting API initialized
+12-30 15:57:33.094  5548  5578 I FirebaseCrash: FirebaseCrash reporting initialized cxy@ebc0f2e
+12-30 15:57:33.094  5548  5578 W FirebaseCrashAnalytics: Unable to log event, missing Google Analytics for Firebase library
+12-30 15:57:38.338  1963  2195 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-30 15:57:39.622  1963  2227 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-30 15:57:40.019  5416  5801 I FirebaseCrash: Sending crashes
+12-30 15:57:40.979  1963  2228 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-30 15:57:41.398  1963  2216 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-30 15:57:41.982  1963  2228 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-30 15:57:43.821  5548  5816 I FirebaseCrash: Sending crashes
+12-30 15:58:07.009  5887  5925 E GEL_DELAYED_EVENT_DEBUG: Failed delayed event dispatch, no dispatchers.
+12-30 15:58:07.468  5932  5974 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-30 15:58:07.468  5932  5974 E libc    : Access denied finding property "service.adb.tls.port"
+12-30 15:58:21.289  1963  2357 V DynamiteModule: Dynamite loader version >= 2, using loadModule2NoCrashUtils
+12-30 15:59:11.079  5932  6192 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-30 15:59:11.079  5932  6192 E libc    : Access denied finding property "service.adb.tls.port"
+12-30 15:59:53.711  4883  4883 I AXL     : libGTASA.so image base address: 0x59E41000
+12-30 15:59:53.723  4883  4883 I AXL     : libsamp.so image base address: 0x57822000
+12-30 15:59:53.734  4883  4883 I AXL     : InjectHooks
+12-30 15:59:53.761  4883  4883 I AXL     : InstallSpecialHooks
+12-30 15:59:53.763  4883  4883 I AXL     : NOVA: safe COM hook FAILED (err 12 Init linker mod failed)
+12-30 15:59:53.765  4883  4883 I AXL     : Initializing RenderWare..
+12-30 15:59:53.767  4883  4883 I AXL     : ApplyPatches_level0
+12-30 15:59:53.770  4883  4883 I AXL     : NOVA CRASHGUARD: safe crash stack ready (start, thread 4883)
+12-30 15:59:53.792  4883  4883 I AXL     : NOVA CRASHGUARD: 6 crash handlers installed (start)
+12-30 15:59:53.840  4883  4883 I AXL     : Initializing SAMP..
+12-30 15:59:55.011  4883  6270 I AXL     : 
+12-30 15:59:55.012  4883  6270 I AXL     : NVFOpen hook | Error: file not found ()
+12-30 15:59:55.015  4883  6270 I AXL     : 
+12-30 15:59:55.015  4883  6270 I AXL     : NVFOpen hook | Error: file not found ()
+12-30 15:59:55.022  4883  6270 I AXL     : TEXT/AMERICAN.GXT
+12-30 15:59:55.024  4883  6270 I AXL     : NVFOpen hook | Error: file not found (TEXT/AMERICAN.GXT)
+12-30 15:59:57.626   440   440 E libc    : The property "ro.build.fingerprint" has a value with length 92 that is too large for __system_property_get()/__system_property_read(); use __system_property_read_callback() instead.
+12-30 16:01:41.059  5932  6049 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-30 16:01:41.059  5932  6049 E libc    : Access denied finding property "service.adb.tls.port"
+12-30 16:02:33.421  1963  6400 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-30 16:02:33.460  1963  2195 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-30 16:02:33.661  1963  2228 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-30 16:03:33.589  6442  6442 I GAv4    :   adb shell setprop log.tag.GAv4 DEBUG
+12-30 16:06:09.766  5932  6192 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-30 16:06:09.766  5932  6192 E libc    : Access denied finding property "service.adb.tls.port"
+12-30 16:14:13.836  5932  6049 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-30 16:14:13.836  5932  6049 E libc    : Access denied finding property "service.adb.tls.port"
+12-30 16:30:43.644  5932  6192 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-30 16:30:43.645  5932  6192 E libc    : Access denied finding property "service.adb.tls.port"
